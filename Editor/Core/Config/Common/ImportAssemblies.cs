@@ -34,7 +34,7 @@ namespace ThunderKit.Core.Config
                             .Where(asm => asm != null)
                             .Where(asm => asm.GetCustomAttribute<ImportExtensionsAttribute>() != null);
             var loadedTypes = configurationAssemblies
-#if NET_4_6
+#if NET_4_6 || NET
                 .Where(asm => !asm.IsDynamic)
 #else
                 .Where(asm =>
@@ -155,7 +155,7 @@ namespace ThunderKit.Core.Config
             else
             {
                 var blackList = AppDomain.CurrentDomain.GetAssemblies()
-#if NET_4_6
+#if NET_4_6 || NET
                 .Where(asm => !asm.IsDynamic)
 #else
                 .Where(asm =>

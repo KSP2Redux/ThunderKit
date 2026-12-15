@@ -163,7 +163,11 @@ namespace ThunderKit.Core.Pipelines.Jobs
 #endif
                     AllowUnsafeCode = definition.asm.compilerOptions.AllowUnsafeCode,
                 },
+#if UNITY_7000_0_OR_NEWER
+                flags = AssemblyBuilderFlags.None,
+#else
                 flags = releaseBuild ? AssemblyBuilderFlags.None : AssemblyBuilderFlags.DevelopmentBuild,
+#endif
                 buildTargetGroup = BuildPipeline.GetBuildTargetGroup(buildTarget),
                 buildTarget = buildTarget
             };
@@ -236,7 +240,9 @@ namespace ThunderKit.Core.Pipelines.Jobs
                     else
                         CopyFiles(pipeline, resolvedArtifactPath, outputPath, assemblyName);
                     
+#if !UNITY_7000_0_OR_NEWER
                     TryUNetWeave(definition.asm, assemblyName, outputPath);
+#endif
                 }
                 pipeline.ManifestIndex = prevIndex;
             }
@@ -265,6 +271,7 @@ namespace ThunderKit.Core.Pipelines.Jobs
             pipeline.Log(LogLevel.Information, $"staging ``` {sourcePath} ``` in ``` {outputPath} ```\r\n", builder.ToString());
         }
 
+#if !UNITY_7000_0_OR_NEWER
         private static void TryUNetWeave(UnityEditor.Compilation.Assembly assembly, string assemblyName, string outputPath)
         {
             var domain = AppDomain.CreateDomain("UnetWeaver");
@@ -317,5 +324,6 @@ namespace ThunderKit.Core.Pipelines.Jobs
 
             AppDomain.Unload(domain);
         }
+#endif
     }
 }
