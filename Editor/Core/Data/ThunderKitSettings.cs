@@ -84,8 +84,7 @@ namespace ThunderKit.Core.Data
 
                     try
                     {
-                        var attributes = File.GetAttributes(outputPath);
-                        if (attributes.HasFlag(FileAttributes.ReadOnly))
+                        if (File.Exists(outputPath) && File.GetAttributes(outputPath).HasFlag(FileAttributes.ReadOnly))
                             File.SetAttributes(outputPath, FileAttributes.Normal);
                     }
                     catch (Exception ex)

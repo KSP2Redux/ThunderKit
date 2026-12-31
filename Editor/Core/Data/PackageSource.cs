@@ -101,13 +101,11 @@ namespace ThunderKit.Core.Data
         private Dictionary<string, HashSet<string>> dependencyMap;
         private Dictionary<string, PackageGroup> groupMap;
         private List<PackageGroup> packages;
-        private ThunderKitSettings settings;
 
         private void OnEnable()
         {
             InitializeSources -= Initialize;
             InitializeSources += Initialize;
-            settings = ThunderKitSetting.GetOrCreateSettings<ThunderKitSettings>();
         }
 
         private void OnDisable()
@@ -134,6 +132,7 @@ namespace ThunderKit.Core.Data
         public async Task ReloadPagesAsync()
         {
             if (IsLoadingPages) return;
+            var settings = ThunderKitSetting.GetOrCreateSettings<ThunderKitSettings>();
             IsLoadingPages = true;
             var stopWatch = new System.Diagnostics.Stopwatch();
             stopWatch.Start();
